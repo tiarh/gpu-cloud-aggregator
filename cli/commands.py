@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 from providers.vast import VastProvider
 from providers.runpod import RunPodProvider
 from providers.lambda_labs import LambdaProvider
+from providers.quickpod import QuickPodProvider
 from utils.config import load_config, save_config, get_provider_key
 from utils.alerts import send_telegram, send_alert
 from utils.ssh import generate_ssh_config, write_ssh_config
@@ -22,9 +23,11 @@ console = Console()
 
 # ── Provider registry ──────────────────────────────────────────────
 PROVIDERS = {
-    "vast":    VastProvider,
-    "runpod":  RunPodProvider,
-    "lambda":  LambdaProvider,
+    "vast":     VastProvider,
+    "runpod":   RunPodProvider,
+    "lambda":   LambdaProvider,
+    "quickpod": QuickPodProvider,
+    # "helium":   HeliumProvider,  # TODO: add when API discovered
 }
 
 
